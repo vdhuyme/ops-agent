@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 def call_model(state):
     """Node `agent` — gọi LLM với system prompt đã render + lịch sử chat."""
 
-    from agent.graph import _render_system_prompt, model
+    from agents.graph import _render_system_prompt, model
 
     messages = [
         SystemMessage(content=_render_system_prompt()),

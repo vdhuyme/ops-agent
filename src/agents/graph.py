@@ -6,7 +6,7 @@ from inspect import cleandoc
 from langchain_ollama import ChatOllama
 from langgraph.graph import END, START, MessagesState, StateGraph
 
-from agent.tools import tool_node, tools
+from agents.tools import tool_node, tools
 from configs import agent_settings, ollama_settings
 
 logger = logging.getLogger(__name__)
@@ -148,8 +148,8 @@ class AgentState(MessagesState):
 
 # Import nodes/edges ở đây (cuối file) sau khi AgentState, MAX_SEARCH_ATTEMPTS,
 # model, tools, _render_system_prompt đã được định nghĩa — tránh circular import.
-from agent.edges import route_after_tools, should_continue  # noqa: E402
-from agent.nodes import call_model, grade_search, rewrite_query  # noqa: E402
+from agents.edges import route_after_tools, should_continue  # noqa: E402
+from agents.nodes import call_model, grade_search, rewrite_query  # noqa: E402
 
 workflow = StateGraph(AgentState)
 
