@@ -1,0 +1,47 @@
+{
+  "name": "ops-agent",
+  "version": "1.0.0",
+  "description": "TypeScript port of the CANTHOWASSCO customer-support LangGraph agent",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "oxlint src && node scripts/check-conventions.mjs",
+    "lint:oxlint": "oxlint src",
+    "lint:conventions": "node scripts/check-conventions.mjs",
+    "langgraph:dev": "langgraphjs dev --config langgraph.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@chroma-core/default-embed": "^0.1.9",
+    "@lancedb/lancedb": "^0.41.0",
+    "@langchain/core": "^1.5.1",
+    "@langchain/langgraph": "^1.7.5",
+    "@langchain/ollama": "^1.3.1",
+    "@langchain/textsplitters": "^1.0.2",
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@langchain/langgraph-cli": "^1.8.1",
+    "@types/node": "^24.19.4",
+    "oxlint": "^1.95.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
+  }
+}

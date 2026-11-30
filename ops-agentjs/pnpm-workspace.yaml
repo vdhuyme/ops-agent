@@ -1,0 +1,9 @@
+allowBuilds:
+  esbuild: true
+  onnxruntime-node: true
+  protobufjs: true
+  sharp: true
+
+peerDependencyRules:
+  allowedVersions:
+    typescript: "6"
