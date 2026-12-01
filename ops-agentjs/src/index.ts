@@ -44,6 +44,6 @@ async function runConversation(
 }
 
 const reader = createInterface({ input: stdin, output: stdout });
-console.log("CANTHOWASSCO assistant — gõ 'exit' để thoát.");
+console.log("Ops Agent assistant — gõ 'exit' để thoát.");
 await runConversation(reader);
 reader.close();

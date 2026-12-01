@@ -91,9 +91,7 @@ async function findExistingTable(db: Connection): Promise<Table | undefined> {
 
 async function getStoredModel(table: Table): Promise<string | undefined> {
   const schema = await table.schema();
-  const hasModelField = schema.fields.some(
-    (field) => field.name === "model",
-  );
+  const hasModelField = schema.fields.some((field) => field.name === "model");
   if (!hasModelField) return undefined;
 
   const rows = await table.query().select(["model"]).limit(1).toArray();
@@ -112,9 +110,7 @@ async function reuseMatchingTableOrDropStaleTable(
   const canReuse = count > 0 && storedModel === MODEL_NAME;
 
   if (canReuse) {
-    console.info(
-      `Using ${count} chunks from LanceDB table '${TABLE_NAME}'.`,
-    );
+    console.info(`Using ${count} chunks from LanceDB table '${TABLE_NAME}'.`);
     return table;
   }
 

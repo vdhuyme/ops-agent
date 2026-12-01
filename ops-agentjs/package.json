@@ -1,7 +1,7 @@
 {
-  "name": "ops-agent",
+  "name": "@ops-agent/js",
   "version": "1.0.0",
-  "description": "TypeScript port of the CANTHOWASSCO customer-support LangGraph agent",
+  "description": "Ops Agent JS",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
